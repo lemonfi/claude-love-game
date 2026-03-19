@@ -1,0 +1,569 @@
+/*
+ * Claude爱心收集游戏 - 样式文件
+ * 由Claude AI辅助编写，包含响应式设计和动画效果
+ */
+
+/* 基础重置和字体 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #ffd6e7 0%, #ffeff6 100%);
+    color: #333;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(255, 107, 107, 0.15);
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 添加一些爱心背景装饰 */
+.container::before {
+    content: "❤️";
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.05;
+    top: 20px;
+    right: 30px;
+    z-index: 0;
+}
+
+/* 头部样式 */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 3px dashed #ff9ff3;
+    position: relative;
+    z-index: 1;
+}
+
+header h1 {
+    font-family: 'Ma Shan Zheng', cursive;
+    color: #ff6b6b;
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(255, 107, 107, 0.2);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* 游戏区域 */
+.game-area {
+    background: linear-gradient(to bottom, #fff5f9, #ffeef6);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(255, 155, 243, 0.1);
+    border: 2px solid #ffe4ec;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.score-box, .target-box, .claude-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    flex: 1;
+    min-width: 150px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.score-box:hover, .target-box:hover, .claude-box:hover {
+    transform: translateY(-5px);
+}
+
+.score-box i, .target-box i, .claude-box i {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.score-box i { color: #ff6b6b; }
+.target-box i { color: #54a0ff; }
+.claude-box i { color: #5f27cd; }
+
+.stats span {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.score-box span { color: #ff6b6b; }
+.target-box span { color: #54a0ff; }
+.claude-box span { color: #5f27cd; }
+
+.label {
+    font-size: 0.9rem;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 爱心容器 */
+.hearts-container {
+    height: 300px;
+    border: 3px dashed #ffc8dd;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+/* 爱心样式 */
+.heart {
+    position: absolute;
+    border-radius: 50%;
+    cursor: pointer;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease, opacity 0.5s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: white;
+}
+
+.heart::before, .heart::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -50%;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: -50%;
+}
+
+.heart:hover {
+    transform: rotate(45deg) scale(1.1);
+}
+
+.heart.collected {
+    animation: collectAnimation 0.8s ease forwards;
+}
+
+@keyframes collectAnimation {
+    0% {
+        transform: rotate(45deg) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: rotate(45deg) scale(0) translateY(-100px);
+        opacity: 0;
+    }
+}
+
+/* 控制按钮 */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn i {
+    font-size: 1.2rem;
+}
+
+#addHeartBtn {
+    background: linear-gradient(to right, #ff6b6b, #ff9ff3);
+    color: white;
+}
+
+#claudeHelpBtn {
+    background: linear-gradient(to right, #5f27cd, #341f97);
+    color: white;
+}
+
+#resetBtn {
+    background: linear-gradient(to right, #00d2d3, #54a0ff);
+    color: white;
+}
+
+.send-btn {
+    background: linear-gradient(to right, #1dd1a1, #10ac84);
+    color: white;
+    padding: 12px 25px;
+}
+
+.share-btn {
+    background: linear-gradient(to right, #ff9f43, #feca57);
+    color: white;
+    margin: 0 auto;
+    display: block;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* 消息区域 */
+.message-area {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.message-area h2 {
+    color: #5f27cd;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.messages {
+    margin-bottom: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.message {
+    display: flex;
+    margin-bottom: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.claude-message .avatar {
+    background: #5f27cd;
+    color: white;
+}
+
+.user-message .avatar {
+    background: #ff6b6b;
+    color: white;
+}
+
+.message .content {
+    flex: 1;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 15px;
+    border-top-left-radius: 0;
+}
+
+.claude-message .content {
+    border-left: 4px solid #5f27cd;
+}
+
+.user-message .content {
+    border-left: 4px solid #ff6b6b;
+}
+
+.message strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.timestamp {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #888;
+    font-style: italic;
+}
+
+.new-message {
+    display: flex;
+    gap: 10px;
+}
+
+#messageInput {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 50px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+#messageInput:focus {
+    outline: none;
+    border-color: #5f27cd;
+}
+
+/* 代码展示区域 */
+.code-section {
+    background: #2d3436;
+    color: #f5f5f5;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.code-section h2 {
+    color: #74b9ff;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+.code-snippets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.code-snippet {
+    background: #1e272e;
+    border-radius: 15px;
+    padding: 20px;
+    border-left: 4px solid #74b9ff;
+}
+
+.code-snippet h3 {
+    color: #ff9ff3;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.code-snippet pre {
+    background: #0c2461;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin-bottom: 15px;
+}
+
+.code-snippet code {
+    color: #dfe6e9;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.code-desc {
+    color: #aaa;
+    font-size: 0.9rem;
+    font-style: italic;
+    border-left: 3px solid #ff6b6b;
+    padding-left: 10px;
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    border-top: 2px dashed #ffc8dd;
+}
+
+footer p {
+    margin-bottom: 15px;
+}
+
+.love-message {
+    font-size: 1.3rem;
+    color: #ff6b6b;
+    font-weight: bold;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 107, 107, 0.1);
+    border-radius: 15px;
+    display: inline-block;
+}
+
+/* 模态框 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    animation: modalAppear 0.5s ease;
+}
+
+@keyframes modalAppear {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal h2 {
+    color: #ff6b6b;
+    margin-bottom: 20px;
+    font-size: 2.2rem;
+}
+
+.victory-message {
+    margin: 25px 0;
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+.highlight {
+    color: #ff6b6b;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.special-message {
+    background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: #2d3436;
+    border: 3px solid #ff6b6b;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .stats {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .score-box, .target-box, .claude-box {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .new-message {
+        flex-direction: column;
+    }
+
+    .code-snippets {
+        grid-template-columns: 1fr;
+    }
+
+    .message {
+        flex-direction: column;
+    }
+
+    .avatar {
+        margin-right: 0;
+        margin-bottom: 10px;
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .hearts-container {
+        height: 250px;
+    }
+
+    .modal-content {
+        padding: 25px;
+    }
+
+    .modal h2 {
+        font-size: 1.8rem;
+    }
+}

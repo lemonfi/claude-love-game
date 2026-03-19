@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude辅助编程的爱心小游戏 ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-heart"></i> Claude爱心收集游戏 <i class="fas fa-heart"></i></h1>
+            <p class="subtitle">用Claude AI辅助编程的小惊喜，送给我最爱的你</p>
+        </header>
+
+        <div class="game-area">
+            <div class="stats">
+                <div class="score-box">
+                    <i class="fas fa-heart"></i>
+                    <span id="score">0</span>
+                    <span class="label">收集的爱心</span>
+                </div>
+                <div class="target-box">
+                    <i class="fas fa-flag-checkered"></i>
+                    <span id="target">10</span>
+                    <span class="label">目标数量</span>
+                </div>
+                <div class="claude-box">
+                    <i class="fas fa-robot"></i>
+                    <span id="claude-help">5</span>
+                    <span class="label">Claude协助次数</span>
+                </div>
+            </div>
+
+            <div class="hearts-container" id="heartsContainer">
+                <!-- 爱心将在这里动态生成 -->
+            </div>
+
+            <div class="controls">
+                <button id="addHeartBtn" class="btn">
+                    <i class="fas fa-plus-circle"></i> 生成爱心
+                </button>
+                <button id="claudeHelpBtn" class="btn claude-btn">
+                    <i class="fas fa-robot"></i> 请求Claude帮助
+                </button>
+                <button id="resetBtn" class="btn reset-btn">
+                    <i class="fas fa-redo"></i> 重新开始
+                </button>
+            </div>
+        </div>
+
+        <div class="message-area" id="messageArea">
+            <h2><i class="fas fa-comment-dots"></i> Claude的情话宝箱</h2>
+            <div class="messages">
+                <div class="message claude-message">
+                    <div class="avatar">🤖</div>
+                    <div class="content">
+                        <strong>Claude助手：</strong>
+                        <p>你好！我是Claude AI，我正在帮助你的男朋友/老公学习编程。他让我为你创建这个爱心小游戏，希望你喜欢！</p>
+                        <small class="timestamp">由Claude生成 · 代码中第45行</small>
+                    </div>
+                </div>
+                <div class="message user-message">
+                    <div class="avatar">👨‍💻</div>
+                    <div class="content">
+                        <strong>程序员男友：</strong>
+                        <p>这个游戏的JavaScript逻辑、CSS动画和响应式设计都是在Claude的帮助下完成的！</p>
+                        <small class="timestamp">用户输入 · 代码中第78行</small>
+                    </div>
+                </div>
+            </div>
+            <div class="new-message">
+                <input type="text" id="messageInput" placeholder="输入你想说的话...">
+                <button id="sendBtn" class="btn send-btn">
+                    <i class="fas fa-paper-plane"></i> 发送
+                </button>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <h2><i class="fas fa-code"></i> 看看Claude帮我写了哪些代码</h2>
+            <div class="code-snippets">
+                <div class="code-snippet">
+                    <h3><i class="fas fa-heartbeat"></i> 爱心生成函数</h3>
+                    <pre><code>// 由Claude辅助编写的爱心创建函数
+function createHeart(x, y) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = `${x}px`;
+    heart.style.top = `${y}px`;
+
+    // 随机颜色和大小
+    const colors = ['#ff6b6b', '#ff9ff3', '#f368e0', '#00d2d3'];
+    const size = Math.random() * 30 + 20;
+
+    heart.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    heart.style.width = `${size}px`;
+    heart.style.height = `${size}px`;
+
+    // 点击事件 - 收集爱心
+    heart.addEventListener('click', () => {
+        collectHeart(heart);
+    });
+
+    return heart;
+}</code></pre>
+                    <p class="code-desc">这段代码由Claude建议，使用了DOM操作和事件监听</p>
+                </div>
+                <div class="code-snippet">
+                    <h3><i class="fas fa-gamepad"></i> 游戏逻辑核心</h3>
+                    <pre><code>// Claude协助设计的游戏得分逻辑
+function collectHeart(heartElement) {
+    // 播放收集动画
+    heartElement.classList.add('collected');
+
+    // 更新分数
+    score++;
+    scoreElement.textContent = score;
+
+    // 检查是否达到目标
+    if (score >= target) {
+        showVictoryMessage();
+    }
+
+    // 1秒后移除爱心
+    setTimeout(() => {
+        heartElement.remove();
+    }, 1000);
+
+    // 随机显示Claude的情话
+    if (Math.random() > 0.7) {
+        showRandomLoveMessage();
+    }
+}</code></pre>
+                    <p class="code-desc">Claude帮我优化了游戏流程和用户体验</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>
+                <i class="fas fa-magic"></i>
+                本项目由 <strong>Claude AI</strong> 辅助编程完成 |
+                使用了HTML5、CSS3、JavaScript |
+                适配手机和电脑浏览器
+            </p>
+            <p class="love-message">
+                给最爱的你：虽然代码是我写的，但爱你是真心的 ❤️
+            </p>
+            <div class="share">
+                <button id="shareBtn" class="btn share-btn">
+                    <i class="fas fa-share-alt"></i> 分享到微信
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 胜利弹窗 -->
+    <div class="modal" id="victoryModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-trophy"></i> 恭喜！收集完成！</h2>
+            <div class="victory-message">
+                <p>你收集了 <span class="highlight">10颗爱心</span>！</p>
+                <p>Claude和我一起为你准备了一份特别的情话：</p>
+                <div class="special-message" id="specialMessage">
+                    <!-- 特别情话将显示在这里 -->
+                </div>
+                <p>希望这个小游戏能让你感受到我的心意 ❤️</p>
+            </div>
+            <button id="closeModalBtn" class="btn">继续游戏</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
